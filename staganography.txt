@@ -1,0 +1,96 @@
+Name: Arun Kumar B
+Admission ID: 2500_042
+Project Name: Steganography (lsb image)
+Programming Language: C
+
+1. Introduction
+Steganography is the process of hiding secret data inside a cover medium so that its presence is concealed.
+This project implements LSB (Least Significant Bit) steganography using BMP images.
+
+- In Encoding, a secret text file is hidden inside a .bmp image by modifying the LSBs of pixel data.
+- In Decoding, the hidden secret data is extracted back from the stego image.
+
+The project demonstrates use of bit manipulation, file handling, and modular C programming.
+
+2. Features
+1. Encoding (Hiding the Secret File)
+   - Takes input BMP file (beautiful.bmp).
+   - Takes secret text file (secret.txt).
+   - Generates new stego BMP file (stego.bmp).
+   - Hides: magic string, secret file size, secret file extension, secret file data.
+
+2. Decoding (Extracting the Secret File)
+   - Takes stego BMP file as input (stego.bmp).
+   - Reads and validates the magic string.
+   - Extracts secret file extension & size.
+   - Reconstructs original secret file (decode.txt).
+
+3. Validation
+   - Ensures only .bmp images are accepted as cover files.
+   - Checks if image capacity is sufficient to hide secret data.
+
+4. Control Flow
+Encoding:
+1. Open files (BMP, secret, stego).
+2. Read BMP header (copy to stego image unchanged).
+3. Encode magic string into image LSBs.
+4. Encode size of secret file.
+5. Encode extension of secret file.
+6. Encode secret file data byte by byte.
+7. Copy remaining BMP data.
+8. Close files.
+
+Decoding:
+1. Open stego image.
+2. Read magic string and validate.
+3. Extract size of secret file.
+4. Extract extension of secret file.
+5. Decode secret data and write into output file.
+6. Close files.
+
+
+7. Sample Input & Output
+Encoding:
+
+arun@ARUNLAPTOP:/mnt/c/Users/aruns/Emertxe/C/projects/stagnography$ ./a.out -e beautiful.bmp secret.txt stago.bmp
+INFO: You have choosed encoding
+INFO: .bmp file is present
+INFO: .txt file is present
+INFO: stago.bmp file is present
+INFO: Validation successfull
+INFO: Encoding started.
+INFO: Secret file size = 24 bytes
+width = 1024
+height = 768
+INFO: Image has enough capacity to encode
+Enter the magic string: #*
+INFO: magic string length is encodded.
+INFO: magic string is encodded.
+INFO: Secret file extn length is encodded.
+INFO: Secret file extension is encodded.
+INFO: Secret file size is encodded.
+INFO: Secret file data is encoded.
+INFO: Remaining data copied successfully.
+INFO: Source image size = 2359351 bytes
+INFO: Stego  image size = 2359351 bytes
+SUCCESS: Stego image size matches source image size ✅
+INFO: Encoding successfull
+
+Decoding:
+
+arun@ARUNLAPTOP:/mnt/c/Users/aruns/Emertxe/C/projects/stagnography$ ./a.out -d stago.bmp decoded.txt
+INFO: You have choosed decoding
+INFO: Stego BMP file is present
+INFO: Output filename is set to decoded.txt
+INFO: Validation successful
+INFO: Decoding started.
+INFO: Decoded magic string length: 2
+Enter magic string for verification:#*
+INFO: Decoded magic string: #*
+INFO: Decoded secret file extension length: 4
+INFO: Decoded secret file extension: .txt
+INFO: Output file will be decoded.txt
+INFO: Decoded secret file size: 24 bytes
+INFO: Secret data extracted to decoded.txt
+INFO: Decoding successfull
+
